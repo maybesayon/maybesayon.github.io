@@ -7,7 +7,7 @@ description.
 
 ## Code
 
-- **three.js** 0.160, MIT licence, Copyright 2010-2023 three.js authors, https://threejs.org
+- **three.js** 0.160, MIT licence, Copyright 2010-2023 three.js authors, https://threejs.org. A copy is bundled at `js/vendor/three.module.min.js` with its licence header.
 - **Sakura Crossing** by Kenton Wang, MIT licence, https://github.com/Kenton-GMI/sakura-crossing
   Drawing techniques used in `js/next/engine.js` (see the note at the top of that file). Its licence:
 

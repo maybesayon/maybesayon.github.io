@@ -14,7 +14,7 @@ export const ZONES = [
     id: 'home', name: 'Home', title: "Namaste, I'm Sayon",
     body: [
       'I was born in Nepal and I am from Lalitpur. I study in Texas now, I want to work in New York, and Japan is the next dream.',
-      'I build AI infrastructure and honest evaluations of LLM agents. This ride goes through all these places in one day.',
+      'I build AI infrastructure, developer tools and honest evaluations of LLM agents. This ride goes through all these places in one day.',
     ],
     bullets: [], links: [],
   },
@@ -23,7 +23,7 @@ export const ZONES = [
     body: ['I am looking for a software engineering internship for Summer 2027, in AI/ML and backend systems. I am drawn to quant and AI teams in New York.'],
     bullets: [
       'GPA 3.8 in Computer Science, class of 2028',
-      'Three internships, including automation for 8,000+ users with 99% uptime during live events',
+      'Three internships, including Python and PostgreSQL workflows that processed 8,000+ attendee records at 99% availability',
       'I report negative results honestly: APEX\'s model scored 63.3% against a 70.3% baseline, and the app says so',
     ],
     links: [{ t: 'Email me', h: 'mailto:sayonupadhyay1234@gmail.com' }],
@@ -47,9 +47,9 @@ export const ZONES = [
     title: 'Three internships in Kathmandu',
     body: ['Software development, testing and data work.'],
     bullets: [
-      'Meraki Health Solutions (Dec 2023 to Feb 2024): Software Development Intern. Automated test suites, built test-first for a patient records platform, raised test coverage ~20%. Worked with product to prioritize defects, improving data integrity ~10%',
+      'Meraki Health Solutions (Dec 2023 to Feb 2024): Software Development Intern. Automated test suites in Python, Pytest and SQL-based validation for a patient records platform raised test coverage ~20% and caught duplicate records, invalid patient identifiers and broken relational references before release. Consistency checks across registration and record updates improved data integrity ~10%',
       'Advisory Center for International Education (Sep 2023 to Nov 2023): Software Development Intern. Python ETL pipelines on AWS (S3, Lambda) improved team efficiency ~25%. Optimized SQL queries behind dashboards, improving report generation ~20%',
-      'KTM Live Entertainment (May 2023 to Aug 2023): Software Development Intern. Automated ticketing and check-in for 8,000+ users with 99% uptime during live events. Root-cause analysis and scripts cut incident resolution time 15%',
+      'KTM Live Entertainment (May 2023 to Aug 2023): Software Development Intern. Ticketing and QR check-in workflows in Python, REST APIs and PostgreSQL, with idempotent requests, transactional writes and retries, processed 8,000+ attendee records at 99% service availability. Structured logging and health checks cut mean time to resolution 15%, and load tests with failure injection improved reliability 10%',
     ],
     links: [{ t: 'Résumé (PDF)', h: 'Sayon_Upadhyay_Dahal_Resume.pdf' }],
   },
@@ -81,14 +81,18 @@ export const ZONES = [
     body: [
       'A transparent proxy that meters every OpenAI and Anthropic request by team, model and key, so you know where your LLM spend goes.',
       'Apps keep their SDKs and change only the base URL and key. Each request is logged with tokens, cost and latency. No prompt content is stored.',
+      'Released with a public Docker image, so one docker run command starts it.',
     ],
     bullets: [
       'Per-team virtual keys stored as hashes, provider keys encrypted at rest',
       'SSE streams relayed unbuffered, with usage parsed across two providers. Upstream errors, mid-stream failures and client disconnects are still recorded',
       'Exact integer-nanodollar cost from config-driven pricing',
+      'Model routing: fallbacks, cheapest-first, and translation between the OpenAI and Anthropic APIs for text conversations',
+      'Hard spend budgets return a provider-format 429 with Retry-After. Threshold alerts go to Slack or HMAC-signed webhooks',
       'Role-based access for viewer, editor and admin, with an audit log of sign-ins and every change to keys, credentials and budgets',
-      'Hard spend budgets return a provider-format 429 with Retry-After',
-      'Stack: Python, FastAPI, SQLite/PostgreSQL, Docker, SSE',
+      'CSV export of spend reports and the request log, added after the first release',
+      'CI runs the backend tests on SQLite and Postgres and the dashboard tests on every change, and fails it if backend coverage drops under 90%',
+      'Stack: Python, FastAPI, SQLite/PostgreSQL, Docker, SSE, and a React and TypeScript dashboard',
     ],
     media: [
       { t: 'video', src: 'assets/tollbooth/launch.mp4', poster: 'assets/tollbooth/poster.jpg', cap: 'Launch video, 25 seconds. Every number comes from a seeded demo ledger of synthetic traffic, not real customer spend.' },
@@ -96,21 +100,29 @@ export const ZONES = [
       { t: 'img', src: 'assets/tollbooth/budgets.jpg', cap: 'Hard budgets refuse requests in the provider\'s own error format. The SDK raises a normal 429.' },
       { t: 'img', src: 'assets/tollbooth/routing.jpg', cap: 'Failover: the first provider returns 503, the next model answers, and the ledger records both attempts.' },
     ],
-    links: [{ t: 'Repository', h: gh + 'tollbooth' }],
+    links: [{ t: 'Repository', h: gh + 'tollbooth' }, { t: 'Latest release', h: gh + 'tollbooth/releases/latest' }],
   },
   {
     id: 'blackout', name: 'Blackout', color: '#ff6b7a',
-    kicker: '04 Projects, Atlassian Forge app, source private',
+    kicker: '04 Projects, Atlassian Forge app, Codegeist 2026',
     title: 'Blackout: crash-test your organization before reality does',
     body: [
-      'Organizational chaos engineering for Jira. It builds a dependency model of your people, work, documents and approvals, simulates losing any of them, shows what breaks, and retests a fix before anyone changes anything for real.',
+      'Built with a teammate for Atlassian Codegeist 2026: organizational chaos engineering for Jira. It models your people, work, documents and approvals as a dependency graph, simulates losing any of them, shows what breaks, and retests a fix before anyone changes anything for real.',
       'The moment it is built around: a named backup is not enough if they cannot open the runbook.',
     ],
     bullets: [
-      'Deterministic and explainable: plain TypeScript graph logic, no AI service, no external hosting',
+      'Reads live Jira data (up to 200 open work items) and checks Confluence page access, verified on a real site with a restricted page',
       'Unknown stays unknown: access that could not be checked is shown as unverified, never assumed',
+      'Deterministic and explainable: a plain TypeScript graph engine for failure simulation, single-point-of-failure ranking, a weighted resilience score and virtual recovery. No AI service, no external hosting',
       'Simulations change nothing. A Jira issue is created only after an explicit confirmation',
       'The resilience score is a modeled indicator with documented weights, not a prediction',
+      '159 passing tests across engine, integrations and UI',
+      'Stack: TypeScript, React, Atlassian Forge, Jira and Confluence APIs, Vitest',
+    ],
+    media: [
+      { t: 'img', src: 'assets/blackout/dashboard.jpg', cap: 'Dashboard on a Jira site seeded with the repo\'s fictional demo company: the modeled resilience score and the top single points of failure. A teammate\'s name is blurred in each picture.' },
+      { t: 'img', src: 'assets/blackout/simulation.jpg', cap: 'The Lab with me marked unavailable: 35 blocked, 0 unverified, and the cause of each.' },
+      { t: 'img', src: 'assets/blackout/recovery.jpg', cap: 'Recovery: one virtual fix, runbook access for a teammate, unblocks four work items and lifts the score from 55 to 59. The Jira issue is created only after you confirm.' },
     ],
     steps: [
       ['Model', 'Builds a dependency model of people, work, documents and approvals from Jira and Confluence.'],
@@ -118,7 +130,7 @@ export const ZONES = [
       ['Lab', 'Pick anything as unavailable and see what is Blocked or Unverified, and why.'],
       ['Recovery', 'Try suggested fixes virtually, compare before and after, then create one Jira issue only after you confirm.'],
     ],
-    links: [{ t: 'Ask me for a walkthrough', h: 'mailto:sayonupadhyay1234@gmail.com?subject=Blackout%20walkthrough' }],
+    links: [{ t: 'Repository', h: gh + 'project_blackout' }, { t: 'Ask me for a walkthrough', h: 'mailto:sayonupadhyay1234@gmail.com?subject=Blackout%20walkthrough' }],
   },
   {
     id: 'earlier', name: 'More projects', color: '#c9a0ff',
@@ -129,8 +141,10 @@ export const ZONES = [
       'APEX negative result: across 10 large-cap tickers the model\'s 63.3% walk-forward accuracy trailed a 70.3% majority-class baseline, so the Forecast screen shows a "No demonstrated skill" banner',
       'APEX: a multi-user stock analysis platform on Next.js, TypeScript, FastAPI and SQLAlchemy, with watchlists, a trade journal, RSI, MACD, Bollinger Bands and a strategy backtester',
       'APEX validation: leakage-free, with walk-forward splits, a label-horizon embargo and Platt calibration, benchmarked against a majority-class baseline',
-      'CyberGuard AI: a scikit-learn MLPClassifier on 1,000 synthetic logs, 98% accuracy and 0.98 F1 on held-out synthetic data, not a real-traffic benchmark. Mapped to MITRE ATT&CK with LLM-written analyst summaries',
-      'CyberGuard AI comparison: a Random Forest baseline against an MLP (64-32-16-1, Adam, early stopping), with 0-100 risk scores and Low to Critical levels',
+      'CyberGuard AI: a scikit-learn classifier on 1,000 synthetic logs, mapped to MITRE ATT&CK with LLM-written analyst summaries. 98% accuracy on held-out synthetic data, not a real-traffic benchmark',
+    ],
+    media: [
+      { t: 'video', src: 'assets/apex/demo.mp4', poster: 'assets/apex/poster.jpg', cap: 'A 22-second walkthrough of APEX: the running app against live market data, nothing mocked.' },
     ],
     links: [
       { t: 'APEX repository', h: gh + 'apex' },
@@ -145,8 +159,8 @@ export const ZONES = [
     bullets: [
       'Languages: Python, TypeScript, JavaScript, SQL, C/C++, Bash',
       'AI and ML: LLM APIs (OpenAI, Anthropic), vLLM, agentic workflows, tool calling, evaluation harnesses, scikit-learn, LightGBM, Transformers, pandas, NumPy',
-      'Backend and infra: FastAPI, REST APIs, SSE streaming, Next.js, SQLAlchemy, PostgreSQL, SQLite, Docker, AWS (S3, Lambda), Linux, Git',
-      'Engineering practice: Pytest, test-driven development, fault injection, encryption at rest, RBAC, audit logging, leakage-free validation, reproducible builds, JIRA, Agile/Scrum',
+      'Backend and infra: FastAPI, REST APIs, SSE streaming, React, Next.js, Atlassian Forge, SQLAlchemy, PostgreSQL, SQLite, Docker, AWS (S3, Lambda), Linux, Git, GitHub Actions (CI/CD)',
+      'Engineering practice: Pytest, Vitest, test-driven development, load testing, failure injection, structured logging, health checks, idempotent request handling, encryption at rest, RBAC, leakage-free validation, JIRA, Agile/Scrum',
       'Claude Code: agentic implementation, test generation and experiment execution, in a spec-driven workflow with human design, code review and result verification',
     ],
     links: [],

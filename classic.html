@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sayon Upadhyay Dahal, software engineering intern candidate (page version)</title>
-<meta name="description" content="Computer science at the University of North Texas, GPA 3.8, class of 2028. Looking for a Summer 2027 software engineering internship in AI/ML and backend systems. LLM evaluation research, Tollbooth, APEX and CyberGuard AI.">
+<meta name="description" content="Computer science at the University of North Texas, GPA 3.8, class of 2028. Looking for a Summer 2027 software engineering internship in AI/ML and backend systems. LLM evaluation research, Blackout, Tollbooth and APEX.">
 <meta name="theme-color" content="#2b86ea">
 <meta property="og:title" content="Sayon Upadhyay Dahal, software engineering intern candidate">
-<meta property="og:description" content="Summer 2027, AI/ML and backend systems. LLM evaluation research, Tollbooth, APEX and CyberGuard AI.">
+<meta property="og:description" content="Summer 2027, AI/ML and backend systems. LLM evaluation research, Blackout, Tollbooth and APEX.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://maybesayon.github.io/classic.html">
 <meta property="og:image" content="https://maybesayon.github.io/assets/share.jpg">
@@ -101,7 +101,7 @@ footer{width:min(1080px,92vw);margin:0 auto;padding:0 0 56px;color:#fff;font-siz
   <header><img src="assets/page/home.webp" width="1600" height="640" alt="A morning street in Lalitpur"><b class="flag" aria-hidden="true" lang="ja">一</b><h2>Namaste, I'm Sayon</h2><a class="ride ov" href="./#home">Ride here in 3D</a></header>
   <div class="in two">
     <p>I was born in Nepal and I am from Lalitpur. I study in Texas now, I want to work in New York, and Japan is the next dream.</p>
-    <p>I build AI infrastructure and honest evaluations of LLM agents. The 3D ride goes through these places in one day: morning in Nepal, noon in Texas, sunset in New York, night in Japan.</p>
+    <p>I build AI infrastructure, developer tools and honest evaluations of LLM agents. The 3D ride goes through these places in one day: morning in Nepal, noon in Texas, sunset in New York, night in Japan.</p>
   </div>
 </section>
 
@@ -110,9 +110,9 @@ footer{width:min(1080px,92vw);margin:0 auto;padding:0 0 56px;color:#fff;font-siz
   <div class="in">
     <p>All three internships were in Kathmandu, Nepal.</p>
     <ol class="jobs">
-      <li><span class="when">Dec 2023 to Feb 2024</span><h3>Software Development Intern, Meraki Health Solutions</h3><p>Built automated test suites for a patient records platform using test-driven development, raising test coverage ~20%. Worked with engineering and product stakeholders to prioritize defect backlog items, improving data integrity ~10%.</p></li>
+      <li><span class="when">Dec 2023 to Feb 2024</span><h3>Software Development Intern, Meraki Health Solutions</h3><p>Built automated test suites in Python, Pytest and SQL-based validation for a patient records platform, raising test coverage ~20% and catching duplicate records, invalid patient identifiers and broken relational references before release. Added database consistency checks and edge-case validation across registration and record updates, improving data integrity ~10%. Turned healthcare workflow requirements into testable acceptance criteria with engineering and product, which improved defect prioritization and cut rework.</p></li>
       <li><span class="when">Sep 2023 to Nov 2023</span><h3>Software Development Intern, Advisory Center for International Education</h3><p>Developed automated ETL pipelines in Python on AWS (S3, Lambda), improving team efficiency ~25%. Optimized SQL queries behind internal dashboards, improving report generation ~20%.</p></li>
-      <li><span class="when">May 2023 to Aug 2023</span><h3>Software Development Intern, KTM Live Entertainment</h3><p>Automated ticketing and check-in systems serving 8,000+ users, sustaining 99% uptime during live events. Wrote automation scripts and did root-cause analysis on production issues, cutting incident resolution time 15%.</p></li>
+      <li><span class="when">May 2023 to Aug 2023</span><h3>Software Development Intern, KTM Live Entertainment</h3><p>Built automated ticketing and QR check-in workflows in Python, REST APIs and PostgreSQL, with idempotent request handling, transactional writes and retries, that processed 8,000+ attendee records at 99% service availability. Structured logging, exception handling and automated health checks cut mean time to resolution 15%. Concurrent-user load tests and failure-injection experiments found bottlenecks in ticket validation and improved reliability 10%.</p></li>
     </ol>
   </div>
 </section>
@@ -140,7 +140,7 @@ footer{width:min(1080px,92vw);margin:0 auto;padding:0 0 56px;color:#fff;font-siz
     </div>
     <ul class="marks">
         <li>GPA 3.8 in Computer Science, class of 2028</li>
-        <li>Three internships, including automation for 8,000+ users with 99% uptime during live events</li>
+        <li>Three internships, including Python and PostgreSQL workflows that processed 8,000+ attendee records at 99% availability</li>
         <li>I report negative results honestly: APEX's model scored 63.3% against a 70.3% baseline, and the app says so</li>
       </ul>
   </div>
@@ -171,15 +171,19 @@ footer{width:min(1080px,92vw);margin:0 auto;padding:0 0 56px;color:#fff;font-siz
     <div class="txt">
       <p>Open source AI infrastructure. A transparent proxy that meters every OpenAI and Anthropic request by team, model and key, so you know where your LLM spend goes.</p>
       <p>Apps keep their SDKs and change only the base URL and key. Each request is logged with tokens, cost and latency. No prompt content is stored.</p>
-      <div class="links"><a href="https://github.com/maybesayon/tollbooth">Repository</a></div>
+      <p>Released with a public Docker image, so one docker run command starts it.</p>
+      <div class="links"><a href="https://github.com/maybesayon/tollbooth">Repository</a><a href="https://github.com/maybesayon/tollbooth/releases/latest">Latest release</a></div>
     </div>
     <ul class="marks">
       <li>Per-team virtual keys stored as hashes, provider keys encrypted at rest</li>
       <li>SSE streams relayed unbuffered, with usage parsed across two providers. Upstream errors, mid-stream failures and client disconnects are still recorded</li>
       <li>Exact integer-nanodollar cost from config-driven pricing</li>
+      <li>Model routing: fallbacks, cheapest-first, and translation between the OpenAI and Anthropic APIs for text conversations</li>
+      <li>Hard spend budgets return a provider-format 429 with Retry-After. Threshold alerts go to Slack or HMAC-signed webhooks</li>
       <li>Role-based access for viewer, editor and admin, with an audit log of sign-ins and every change to keys, credentials and budgets</li>
-      <li>Hard spend budgets return a provider-format 429 with Retry-After</li>
-      <li>Stack: Python, FastAPI, SQLite/PostgreSQL, Docker, SSE</li>
+      <li>CSV export of spend reports and the request log, added after the first release</li>
+      <li>CI runs the backend tests on SQLite and Postgres and the dashboard tests on every change, and fails it if backend coverage drops under 90%</li>
+      <li>Stack: Python, FastAPI, SQLite/PostgreSQL, Docker, SSE, and a React and TypeScript dashboard</li>
     </ul>
     <figure class="wide"><video src="assets/tollbooth/launch.mp4" poster="assets/tollbooth/poster.jpg" controls playsinline preload="none" style="aspect-ratio:16/9"></video><figcaption>Launch video, 25 seconds. Every number comes from a seeded demo ledger of synthetic traffic, not real customer spend.</figcaption></figure>
     <div class="trio wide">
@@ -194,16 +198,24 @@ footer{width:min(1080px,92vw);margin:0 auto;padding:0 0 56px;color:#fff;font-siz
   <header><img src="assets/page/blackout.webp" width="1600" height="640" loading="lazy" alt="A lantern street at night with signs for Lead, Backup, Runbook and Release"><b class="flag" aria-hidden="true" lang="ja">七</b><h2 class="long">Blackout: crash-test your organization before reality does</h2><a class="ride ov" href="./#blackout">Ride here in 3D</a></header>
   <div class="in two">
     <div class="txt">
-      <p>Organizational chaos engineering for Jira, built on Atlassian Forge. It builds a dependency model of your people, work, documents and approvals, simulates losing any of them, shows what breaks, and retests a fix before anyone changes anything for real.</p>
+      <p>Built with a teammate for Atlassian Codegeist 2026: organizational chaos engineering for Jira, on Atlassian Forge. It models your people, work, documents and approvals as a dependency graph, simulates losing any of them, shows what breaks, and retests a fix before anyone changes anything for real.</p>
       <p>The moment it is built around: a named backup is not enough if they cannot open the runbook. In the 3D version you can try it on this street.</p>
-      <div class="links"><a href="mailto:sayonupadhyay1234@gmail.com?subject=Blackout%20walkthrough">The source is private. Ask me for a walkthrough</a></div>
+      <div class="links"><a href="https://github.com/maybesayon/project_blackout">Repository</a><a href="mailto:sayonupadhyay1234@gmail.com?subject=Blackout%20walkthrough">Ask me for a walkthrough</a></div>
     </div>
     <ul class="marks">
-      <li>Deterministic and explainable: plain TypeScript graph logic, no AI service, no external hosting</li>
+      <li>Reads live Jira data (up to 200 open work items) and checks Confluence page access, verified on a real site with a restricted page</li>
       <li>Unknown stays unknown: access that could not be checked is shown as unverified, never assumed</li>
+      <li>Deterministic and explainable: a plain TypeScript graph engine for failure simulation, single-point-of-failure ranking, a weighted resilience score and virtual recovery. No AI service, no external hosting</li>
       <li>Simulations change nothing. A Jira issue is created only after an explicit confirmation</li>
       <li>The resilience score is a modeled indicator with documented weights, not a prediction</li>
+      <li>159 passing tests across engine, integrations and UI</li>
+      <li>Stack: TypeScript, React, Atlassian Forge, Jira and Confluence APIs, Vitest</li>
     </ul>
+    <div class="trio wide">
+      <figure><a href="assets/blackout/dashboard.jpg"><img src="assets/blackout/dashboard.jpg" loading="lazy" alt="Blackout dashboard in Jira with a resilience score of 55 out of 100"></a><figcaption>Dashboard on a Jira site seeded with the repo's fictional demo company: the modeled resilience score and the top single points of failure. A teammate's name is blurred in each picture.</figcaption></figure>
+      <figure><a href="assets/blackout/simulation.jpg"><img src="assets/blackout/simulation.jpg" loading="lazy" alt="Blackout Lab with one person checked as unavailable"></a><figcaption>The Lab with me marked unavailable: 35 blocked, 0 unverified, and the cause of each.</figcaption></figure>
+      <figure><a href="assets/blackout/recovery.jpg"><img src="assets/blackout/recovery.jpg" loading="lazy" alt="Blackout before and after view, four items going from Blocked to OK"></a><figcaption>Recovery: one virtual fix, runbook access for a teammate, unblocks four work items and lifts the score from 55 to 59. The Jira issue is created only after you confirm.</figcaption></figure>
+    </div>
     <ol class="strip wide">
       <li><div><img src="assets/page/outage1.webp" width="740" height="740" loading="lazy" alt="The sign for the lead has gone dark"></div><p>The lead is unavailable. A backup is named.</p></li>
       <li><div><img src="assets/page/outage2.webp" width="740" height="740" loading="lazy" alt="The houses nearby go dark"></div><p>But the backup cannot open the runbook.</p></li>
@@ -222,6 +234,7 @@ footer{width:min(1080px,92vw);margin:0 auto;padding:0 0 56px;color:#fff;font-siz
 <section id="earlier" style="--c:#7a45c4;--at:22%">
   <header><img src="assets/page/earlier.webp" width="1600" height="640" loading="lazy" alt="Night market stalls"><b class="flag" aria-hidden="true" lang="ja">八</b><h2>APEX and CyberGuard AI</h2><a class="ride ov" href="./#earlier">Ride here in 3D</a></header>
   <div class="in two">
+    <figure class="wide"><video src="assets/apex/demo.mp4" poster="assets/apex/poster.jpg" controls playsinline preload="none" style="aspect-ratio:16/9"></video><figcaption>A 22-second walkthrough of APEX: the running app against live market data, nothing mocked.</figcaption></figure>
     <div class="txt">
       <h3>APEX</h3>
       <p>A multi-user stock analysis platform on Next.js, TypeScript, FastAPI and SQLAlchemy, with watchlists, a trade journal, RSI, MACD, Bollinger Bands and a strategy backtester. Validation is leakage-free: walk-forward splits, a label-horizon embargo and Platt calibration, benchmarked against a majority-class baseline across 10 tickers.</p>
@@ -230,8 +243,7 @@ footer{width:min(1080px,92vw);margin:0 auto;padding:0 0 56px;color:#fff;font-siz
     </div>
     <div class="txt">
       <h3>CyberGuard AI</h3>
-      <p>A detection pipeline: a scikit-learn MLPClassifier on 1,000 synthetic logs, 98% accuracy and 0.98 F1 on held-out synthetic data, not a real-traffic benchmark. Mapped to MITRE ATT&amp;CK with LLM-written analyst summaries for non-expert triage.</p>
-      <p>A Random Forest baseline was compared against an MLP (64-32-16-1, Adam, early stopping), with 0-100 risk scores and Low to Critical levels.</p>
+      <p>A scikit-learn classifier on 1,000 synthetic logs, mapped to MITRE ATT&amp;CK with LLM-written analyst summaries. 98% accuracy on held-out synthetic data, not a real-traffic benchmark.</p>
       <div class="links"><a href="https://github.com/maybesayon/cyberguard-ai">Repository</a></div>
     </div>
   </div>
@@ -242,8 +254,8 @@ footer{width:min(1080px,92vw);margin:0 auto;padding:0 0 56px;color:#fff;font-siz
   <div class="in"><dl class="facts">
     <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, SQL, C/C++, Bash</dd></div>
     <div><dt>AI and ML</dt><dd>LLM APIs (OpenAI, Anthropic), vLLM, agentic workflows, tool calling, evaluation harnesses, scikit-learn, LightGBM, Transformers, pandas, NumPy</dd></div>
-    <div><dt>Backend and infra</dt><dd>FastAPI, REST APIs, SSE streaming, Next.js, SQLAlchemy, PostgreSQL, SQLite, Docker, AWS (S3, Lambda), Linux, Git</dd></div>
-    <div><dt>Engineering practice</dt><dd>Pytest, test-driven development, fault injection, encryption at rest, RBAC, audit logging, leakage-free validation, reproducible builds, JIRA, Agile/Scrum</dd></div>
+    <div><dt>Backend and infra</dt><dd>FastAPI, REST APIs, SSE streaming, React, Next.js, Atlassian Forge, SQLAlchemy, PostgreSQL, SQLite, Docker, AWS (S3, Lambda), Linux, Git, GitHub Actions (CI/CD)</dd></div>
+    <div><dt>Engineering practice</dt><dd>Pytest, Vitest, test-driven development, load testing, failure injection, structured logging, health checks, idempotent request handling, encryption at rest, RBAC, leakage-free validation, JIRA, Agile/Scrum</dd></div>
     <div><dt>Claude Code</dt><dd>Agentic implementation, test generation and experiment execution, in a spec-driven workflow with human design, code review and result verification</dd></div>
   </dl></div>
 </section>

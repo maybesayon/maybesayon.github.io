@@ -8,7 +8,7 @@ export const INFO = {
   goal: { land: 'us', c: '#f2a01e', n: '四', low: 1, sub: 'Summer 2027 internship' },
   research: { land: 'jp', c: '#f08a1f', n: '五', low: 1, sub: 'Independent research, no results yet', media: [{ t: 'img', src: 'assets/research/paper-p1.jpg', cap: 'The pre-experiment manuscript (v2.0): frozen protocol and analysis plan. All result fields are marked placeholders.', fit: '16/9', pos: '50% 17%' }] },
   tollbooth: { land: 'jp', c: '#e5402c', n: '六', sub: 'Open source AI infrastructure', act: 'Send a request through' },
-  blackout: { land: 'jp', c: '#b8357a', n: '七', sub: 'Atlassian Forge app, source private', act: 'Make the lead unavailable' },
+  blackout: { land: 'jp', c: '#b8357a', n: '七', sub: 'Atlassian Forge app, Codegeist 2026', act: 'Make the lead unavailable' },
   earlier: { land: 'jp', c: '#7a45c4', n: '八', sub: 'More projects' },
   stack: { land: 'jp', c: '#9a3fe0', n: '九', sub: 'Tech stack',
     wall: [['Languages', ['Python', 'TypeScript', 'SQL', 'C/C++']], ['AI and ML', ['LLM APIs', 'vLLM', 'scikit-learn', 'LightGBM']], ['Backend', ['FastAPI', 'PostgreSQL', 'Docker', 'AWS', 'Linux', 'Next.js']]] }, // the crates in the garage
